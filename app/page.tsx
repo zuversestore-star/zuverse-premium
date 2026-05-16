@@ -9,7 +9,7 @@ const checkCode = async () => {
   const cleanCode = code.trim().toUpperCase()
 
   const res = await fetch(
-    `https://mopnzdmncncjkgrqmdut.supabase.co/rest/v1/access_codes?select=*&code=eq.${encodeURIComponent(cleanCode)}`,
+    `https://znxkejgystdbhaauhghm.supabase.co/rest/v1/access_codes?select=*&code=eq.${encodeURIComponent(cleanCode)}`,
     {
       headers: {
         apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
