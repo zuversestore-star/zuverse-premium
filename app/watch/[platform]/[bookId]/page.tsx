@@ -5,6 +5,13 @@ type Props = {
   params: Promise<{ platform: string; bookId: string }>;
 };
 
+// Base URL: localhost pas development, domain asli pas production
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'http://localhost:3000');
+
 export default async function DetailPage({ params }: Props) {
   const { platform, bookId } = await params;
 
@@ -12,9 +19,11 @@ export default async function DetailPage({ params }: Props) {
   const [detailRes, episodesRes] = await Promise.all([
     fetch(
       `${BASE_URL}/api/${platform}/detail?bookId=${bookId}`,
+      { cache: 'no-store' },
     ),
     fetch(
       `${BASE_URL}/api/${platform}/allepisode?bookId=${bookId}`,
+      { cache: 'no-store' },
     ),
   ]);
 
