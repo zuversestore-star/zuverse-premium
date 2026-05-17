@@ -7,7 +7,10 @@ type Props = {
 
 // Base URL: localhost pas development, domain asli pas production
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'http://localhost:3000');
 
 async function safeFetch(url: string): Promise<any[]> {
   try {
