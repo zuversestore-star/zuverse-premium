@@ -11,12 +11,10 @@ export default async function DetailPage({ params }: Props) {
   // Fetch detail drama + list episode
   const [detailRes, episodesRes] = await Promise.all([
     fetch(
-      `http://localhost:3000/api/${platform}/detail?bookId=${bookId}`,
-      { cache: 'no-store' }
+      `${BASE_URL}/api/${platform}/detail?bookId=${bookId}`,
     ),
     fetch(
-      `http://localhost:3000/api/${platform}/allepisode?bookId=${bookId}`,
-      { cache: 'no-store' }
+      `${BASE_URL}/api/${platform}/allepisode?bookId=${bookId}`,
     ),
   ]);
 
